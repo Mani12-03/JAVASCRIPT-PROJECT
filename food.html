@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udupi Rasam — Authentic South Indian Kitchen</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ── TOAST CONTAINER ─────────────────────────────────────────── -->
+  <div id="toasts"></div>
+
+  <!-- ── CART OVERLAY + SIDEBAR ─────────────────────────────────── -->
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Order <span id="cartCount" class="cart-count-badge">0</span></h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">🍽️</div>
+        <p>Your plate is empty!</p>
+        <button class="btn-primary" onclick="closeCart()">Browse Menu</button>
+      </div>
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal</span><span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-tax">
+        <span>GST (5%)</span><span id="cartTax">₹0</span>
+      </div>
+      <div class="cart-total">
+        <span>Total</span><span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">Place Order 🎉</button>
+      <button class="btn-outline-sm" onclick="closeCart()">Continue Ordering</button>
+    </div>
+  </aside>
+
+  <!-- ── WISHLIST OVERLAY + SIDEBAR ─────────────────────────────── -->
+  <div class="overlay" id="wishOverlay" onclick="closeWishlist()"></div>
+
+  <aside class="cart-sidebar wishlist-sidebar" id="wishSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">Favourites <span id="wishCount" class="cart-count-badge wish-badge">0</span></h2>
+      <button class="close-btn" onclick="closeWishlist()">✕</button>
+    </div>
+    <div class="cart-body" id="wishBody">
+      <div class="cart-empty" id="wishEmpty">
+        <div class="cart-empty-icon">🤍</div>
+        <p>No favourites yet!</p>
+        <button class="btn-primary" onclick="closeWishlist()">Explore Menu</button>
+      </div>
+      <div id="wishItems"></div>
+    </div>
+  </aside>
+
+  <!-- ── ORDER SUCCESS MODAL ─────────────────────────────────────── -->
+  <div class="modal-overlay" id="successModal" style="display:none">
+    <div class="success-modal">
+      <div class="success-icon">🎊</div>
+      <h2 class="success-title">Order Placed!</h2>
+      <p class="success-sub">Your food is being prepared with love. Estimated time: <strong>25–35 mins</strong></p>
+      <div class="success-order-id" id="successOrderId"></div>
+      <button class="btn-primary" onclick="closeSuccess()">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- ── NAVIGATION ──────────────────────────────────────────────── -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">Udupi <em>Rasam</em></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+        <li><a href="#menu" onclick="closeMobileMenu()">Menu</a></li>
+        <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+        <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Search -->
+        <div class="search-wrap">
+          <input class="search-input" id="searchInput" type="text" placeholder="Search dishes…" oninput="handleSearch(this.value)" />
+          <button class="search-icon-btn" onclick="toggleSearch()">🔍</button>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="nav-icon-btn" onclick="openWishlist()" title="Favourites">
+          <span>🤍</span>
+          <span class="nav-badge" id="wishBadge" style="display:none">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+          <span>🛒</span>
+          <span class="nav-badge" id="cartBadge" style="display:none">0</span>
+        </button>
+
+        <!-- Theme -->
+        <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">🌙</button>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ────────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-blob blob1"></div>
+      <div class="hero-blob blob2"></div>
+      <div class="hero-blob blob3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">🌿 Authentic South Indian Cuisine</div>
+      <h1 class="hero-title">
+        Taste the Soul of<br/>
+        <em>South India</em>
+      </h1>
+      <p class="hero-sub">
+        From crispy Dosas to creamy Filter Coffee — every dish crafted
+        with traditional recipes passed down through generations.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#about" class="btn-ghost">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">150+</span><span class="stat-label">Dishes</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Rating</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">25min</span><span class="stat-label">Delivery</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-plate">
+        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700&q=85" alt="South Indian Thali" class="hero-img" />
+        <div class="hero-float-card card1">
+          <span>🔥</span> Bestseller
+        </div>
+        <div class="hero-float-card card2">
+          <span>⭐</span> 4.9 · 2.3k reviews
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATEGORY PILLS ──────────────────────────────────────────── -->
+  <section class="categories-section" id="menu">
+    <div class="section-header">
+      <div class="eyebrow">What are you craving?</div>
+      <h2 class="section-title">Our <em>Menu</em></h2>
+      <div class="title-line"></div>
+    </div>
+    <div class="category-pills" id="categoryPills">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ── MENU GRID ───────────────────────────────────────────────── -->
+  <section class="menu-section">
+    <div class="menu-grid" id="menuGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ── ABOUT ───────────────────────────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=700&q=85" alt="Our Kitchen" class="about-img" />
+        <div class="about-badge">Est. 1987</div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">Our Story</div>
+        <h2 class="section-title">Cooking with <em>Heart</em><br/>Since 1987</h2>
+        <div class="title-line" style="margin:0 0 24px"></div>
+        <p>Udupi Rasam was born from a humble kitchen in Udupi, Karnataka. For over three decades, we have been serving authentic South Indian flavours — from the crispy perfection of a Masala Dosa to the comforting warmth of Rasam Rice.</p>
+        <p style="margin-top:16px">Every recipe is a family heirloom. Every ingredient is sourced fresh. Every dish is cooked with the same love your grandmother would give it.</p>
+        <div class="about-features">
+          <div class="about-feat"><span>🌿</span> 100% Vegetarian</div>
+          <div class="about-feat"><span>🔥</span> Made Fresh Daily</div>
+          <div class="about-feat"><span>🚫</span> No Preservatives</div>
+          <div class="about-feat"><span>💚</span> Traditional Recipes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ─────────────────────────────────────────────────── -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="section-header" style="margin-bottom:48px">
+        <div class="eyebrow">Find Us</div>
+        <h2 class="section-title">Visit Our <em>Restaurant</em></h2>
+        <div class="title-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">12, Ram nagar <br/>Tenkasi, Tamil Nadu – 627803</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">⏰</div>
+          <div class="contact-label">Hours</div>
+          <div class="contact-val">Mon – Sun<br/>7:00 AM – 10:30 PM</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">+91 98400 12345<br/>+91 44 2345 6789</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">hello@udupirasam.in<br/>orders@udupirasam.in</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">🌿 Udupi <em>Rasam</em></div>
+        <p class="footer-tagline">Authentic South Indian flavours, crafted with love and tradition since 1987.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Menu</div>
+        <ul>
+          <li><a href="#menu" onclick="filterCategory('South Indian')">South Indian</a></li>
+          <li><a href="#menu" onclick="filterCategory('Snacks')">Snacks</a></li>
+          <li><a href="#menu" onclick="filterCategory('Tea & Coffee')">Tea & Coffee</a></li>
+          <li><a href="#menu" onclick="filterCategory('Sweets')">Sweets</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Info</div>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Catering</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Follow Us</div>
+        <div class="social-links">
+          <span class="social-btn">📘</span>
+          <span class="social-btn">📸</span>
+          <span class="social-btn">🐦</span>
+          <span class="social-btn">▶️</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Udupi Rasam. All rights reserved.</span>
+      <span>Made with ❤️ in Tenkasi</span>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
